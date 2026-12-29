@@ -12,7 +12,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <style>
+  <style> 
+    /* ==========================================================================
+       Local Custom Fonts
+       ========================================================================== */
+    @font-face {
+      font-family: 'DailyHandwritten';
+      src: url('assets/fonts/daily_handwritten-title-header.otf') format('opentype');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'TioemHandwritten';
+      src: url('assets/fonts/tioem-handwritten-body-text.ttf') format('truetype');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+  
     /* ==========================================================================
        Base & Ambient Desk Environment
        ========================================================================== */
@@ -39,7 +59,7 @@
       margin: 0;
       min-height: 100vh;
       overflow: hidden;
-      font-family: 'Inter', sans-serif;
+      font-family: 'TioemHandwritten', 'Inter', sans-serif;
       color: #f4ead5;
       background:
         linear-gradient(rgba(21, 13, 9, 0.38), rgba(21, 13, 9, 0.50)),
@@ -160,8 +180,8 @@
       100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
     }
 
-    .font-title { font-family: 'Cinzel', serif; }
-    .font-story { font-family: 'Cormorant Garamond', serif; }
+    .font-title { font-family: 'DailyHandwritten', 'Cinzel', serif; }
+    .font-story { font-family: 'TioemHandwritten', 'Cormorant Garamond', serif; }
 
     /* ==========================================================================
        BLOCK 2: 3D Stage, Lectern Stand & Book Container
@@ -964,7 +984,8 @@
       </button>
     </div>
   </footer>
-
+  <audio id="dayAudio" src="assets/audio/audio.mp3" loop preload="auto"></audio>
+  <audio id="nightAudio" src="assets/audio/audio-night.mp3" loop preload="auto"></audio>
   <script src="js/book.js"></script>
 </body>
 </html>
