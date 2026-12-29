@@ -118,7 +118,7 @@
           return `<svg class="portrait-fallback" viewBox="0 0 180 320" aria-hidden="true" style="display:none"><circle cx="90" cy="97" r="39" fill="${fill}"/><path d="M18 310 C22 222 44 166 90 166 C136 166 158 222 162 310 Z" fill="${fill}"/><path d="M44 310 L57 188 L90 222 L123 188 L136 310 Z" fill="#d7bd8c" opacity=".92"/>${tear}<path d="M18 150 Q39 136 55 150 T91 150 T127 150 T163 150" stroke="#ffffff" stroke-opacity=".6" stroke-width="3" fill="none"/></svg>`;
         };
         const face = (state, alt, isBack) => {
-          const extension = animatedPortraitSlugs.has(slug) ? 'gif' : 'png';
+          const extension = animatedPortraitSlugs.has(slug) ? 'webp' : 'png';
           const imagePath = `assets/characters/${slug}/${isBack ? 'back' : 'front'}.${extension}`;
           return `<span class="portrait-face ${isBack ? 'portrait-face-back' : 'portrait-face-front'}" aria-hidden="${isBack}"><img class="portrait-image" data-src="${imagePath}" data-portrait-state="${isBack ? 'second' : 'first'}" data-character-name="${escapeHtml(character.name)}" alt="${escapeHtml(alt)}" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">${fallback(isBack)}</span>`;
         };

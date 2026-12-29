@@ -1,6 +1,6 @@
 # Character portraits
 
-Each character's portraits live in a folder named with the character slug. Use `front.gif` and `back.gif` for animated portraits, or `front.png` and `back.png` for transparent PNGs. Missing images use the built-in silhouette fallback.
+Each character's portraits live in a folder named with the character slug. Use `front.webp` and `back.webp` for animated portraits, or `front.png` and `back.png` for transparent PNGs. Missing images use the built-in silhouette fallback.
 
 Current animated portrait folders:
 
