@@ -54,14 +54,16 @@
       position: relative;
     }
 
-    /* Night background layer: revealed only after the image is decoded. */
+    /* Night image layer is revealed after decoding to avoid a blank first flip. */
     body::after {
       content: "";
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background: url("assets/textures/background-night.png") center / cover no-repeat;
+      background:
+        linear-gradient(rgba(10, 14, 25, 0.25), rgba(10, 14, 25, 0.42)),
+        url("assets/textures/background-night.png") center / cover no-repeat;
       opacity: 0;
       transition: opacity 0.75s ease;
     }
@@ -131,22 +133,6 @@
 
     body.is-night .book {
       filter: grayscale(1);
-    }
-
-    /* Subtle warm wood-grain desk texture overlay */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: repeating-linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.015) 0px,
-        rgba(255, 255, 255, 0.015) 2px,
-        transparent 2px,
-        transparent 18px
-      );
-      pointer-events: none;
-      z-index: 1;
     }
 
     /* Floating ambient dust motes */
@@ -422,13 +408,11 @@
       overflow: hidden;
       background-color: #f6efe0;
       background-image:
-        linear-gradient(rgba(246, 239, 224, 0.78), rgba(246, 239, 224, 0.78)),
-        url("assets/textures/paper_texture.jpg"),
-        repeating-linear-gradient(0deg, rgba(100, 73, 42, 0.012) 0 1px, transparent 1px 8px),
-        repeating-linear-gradient(90deg, rgba(100, 73, 42, 0.008) 0 1px, transparent 1px 11px);
-      background-size: cover, cover, auto, auto;
-      background-position: center, center, 0 0, 0 0;
-      background-repeat: no-repeat, no-repeat, repeat, repeat;
+        linear-gradient(rgba(246, 239, 224, 0.70), rgba(246, 239, 224, 0.70)),
+        url("assets/textures/paper_texture.jpg");
+      background-size: cover, cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
     .portrait-card {
       position: relative;
@@ -531,6 +515,13 @@
       width: 112%;
       height: 112%;
       transform: translate(-50%, -53%);
+    }
+
+    .cover-front,
+    .cover-back {
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -864,6 +855,19 @@
       line-height: 1.12;
     }
 
+    .page-inner .intro-summary {
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .page-inner .intro-guide {
+      text-align: left;
+    }
+
+    .page-inner.intro-guide-page {
+      justify-content: flex-start;
+    }
+
     .page-inner .font-story.analysis-copy {
       font-size: clamp(0.6rem, 2.7vw, 0.9rem);
       line-height: 1.15;
@@ -871,7 +875,7 @@
       text-justify: inter-word;
     }
 
-    .page-inner .font-story.character-bio,
+    .page-inner .font-story.character-fate,
     .page-inner .font-story.character-theme {
       font-size: clamp(0.68rem, 2.8vw, 0.94rem);
       line-height: 1.2;
@@ -916,7 +920,7 @@
     </div>
     <div class="flex flex-col items-end gap-2">
       <div id="languageToggle" role="group" aria-label="Choose language" class="flex items-center rounded-full border border-amber-300/25 bg-black/35 p-0.5 backdrop-blur-sm">
-        <button id="languageFilipino" type="button" aria-pressed="false" class="rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide text-amber-100/70 transition">FILIPINO</button>
+        <button id="languageFilipino" type="button" aria-pressed="false" class="rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide text-amber-100/70 transition">TAGALOG</button>
         <button id="languageEnglish" type="button" aria-pressed="true" class="rounded-full bg-amber-300/20 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-amber-100 transition">ENGLISH</button>
       </div>
       <div id="spreadBadge" role="status" aria-live="polite" aria-atomic="true" class="px-3 py-1.5 rounded-full bg-black/35 border border-amber-300/25 text-xs font-medium tracking-wider text-amber-200/90 backdrop-blur-sm">

@@ -24,9 +24,10 @@
           previous: 'Prev', previousAria: 'Previous page',
           next: 'Next', nextAria: 'Next page',
           progress: 'Book progress', cover: 'Cover',
+          introduction: 'Introduction',
           analysis: 'Marxist Analysis', backCover: 'Back Cover',
           character: 'Character', themes: 'Themes',
-          famousLine: 'Famous line',
+          famousLine: 'Line reflecting the ending',
           coverKicker: 'Interactive character book',
           openBook: 'Click to open the book',
           closing: 'The End',
@@ -41,9 +42,10 @@
           previous: 'Nakaraan', previousAria: 'Nakaraang pahina',
           next: 'Susunod', nextAria: 'Susunod na pahina',
           progress: 'Pag-usad ng aklat', cover: 'Pabalat',
+          introduction: 'Panimula',
           analysis: 'Pagsusuring Marxista', backCover: 'Likod na pabalat',
           character: 'Tauhan', themes: 'Mga tema',
-          famousLine: 'Sikat na linya',
+          famousLine: 'Linyang sumasalamin sa wakas',
           coverKicker: 'Interaktibong aklat ng mga tauhan',
           openBook: 'Pindutin upang buksan ang aklat',
           closing: 'Wakas',
@@ -76,6 +78,35 @@
         { name: 'Alférez', role: { en: 'Civil Guard commander', fil: 'Pinuno ng Guardia Civil' }, bio: { en: 'He is the cruel and drunken head of the Guardia Civil who constantly clashes with the parish priest for power and with his own wife.', fil: 'Siya ang malupit at lasenggong pinuno ng Guardia Civil na palaging nakikipag-away sa kura para sa kapangyarihan at sa kanyang asawa.' }, theme: { en: 'Colonial authority and rivalry', fil: 'Kapangyarihang kolonyal at tunggalian' } },
         { name: 'Doña Consolación', role: { en: 'The Alférez’s wife', fil: 'Asawa ng Alférez' }, bio: { en: 'She is the cruel, vulgar, and arrogant wife of the Alférez who despises her Filipino heritage and is mocked as the “Muse of the Civil Guard.”', fil: 'Siya ang malupit, bastos, at mapagmataas na asawa ng Alférez na ikinakahiya ang pagiging Pilipina at tinatawag na “Musa ng mga Guardia Civil.”' }, theme: { en: 'Cruelty and power', fil: 'Kalupitan at kapangyarihan' } }
       ];
+
+      // Bilingual fate summaries follow the character analysis reference document.
+      const characterFates = {
+        'Crisóstomo Ibarra': { en: 'Ibarra escapes his pursuers and is believed to have drowned, but the novel does not show his death; his whereabouts remain uncertain.', fil: 'Nakatakas si Ibarra sa mga humahabol sa kanya at ipinapalagay na nalunod siya, ngunit hindi ipinakikita ng nobela ang kanyang pagkamatay; nananatiling hindi tiyak ang kanyang kinaroroonan.' },
+        'María Clara': { en: 'María Clara enters the Santa Clara convent. In the final scene, she is seen suffering and pleading for help, but she is ignored; the novel leaves her later fate unresolved.', fil: 'Pumasok si María Clara sa kumbento ng Santa Clara. Sa huling tagpo, nakita siyang nagdurusa at humihingi ng tulong, ngunit hindi siya pinakinggan; hindi nililinaw ng nobela ang sumunod na nangyari sa kanya.' },
+        'Elías': { en: 'After helping Ibarra escape, Elías dies beside Basilio on Christmas Eve from his wounds and exhaustion.', fil: 'Matapos tulungang makatakas si Ibarra, namatay si Elías sa tabi ni Basilio sa Bisperas ng Pasko dahil sa mga sugat at panghihina.' },
+        'Padre Dámaso': { en: 'He is ordered to serve as parish priest in a distant province. The next morning, he is found dead; the cause is uncertain.', fil: 'Inatasan siyang maglingkod bilang kura sa isang malayong lalawigan. Kinabukasan, natagpuan siyang patay; hindi tiyak ang sanhi.' },
+        'Padre Salví': { en: 'Padre Salví is in Manila awaiting a higher church appointment. He preaches at Santa Clara and holds a senior position at its convent.', fil: 'Nasa Maynila si Padre Salví at naghihintay ng mas mataas na tungkulin sa simbahan. Nagsesermon siya sa Santa Clara at may mataas na katungkulan sa kumbento roon.' },
+        'Kapitán Tiago': { en: 'After María Clara enters the convent, Kapitán Tiago becomes ill and despondent. He turns to opium and is nearly forgotten; the novel does not say that he recovers or dies.', fil: 'Matapos pumasok sa kumbento si María Clara, nagkasakit at nanghina si Kapitán Tiago. Nalulong siya sa opyo, naging halos limot na ng lahat, at hindi na binanggit na gumaling o namatay siya.' },
+        'Pilosopo Tasyo': { en: 'After watching the prisoners taken away following the failed uprising, the ill Tasyo dies. He is found dead at home the next day.', fil: 'Matapos masaksihan ang pagdadala sa mga bilanggo kasunod ng bigong pag-aalsa, namatay ang maysakit na si Tasyo. Natagpuan siyang patay sa bahay kinabukasan.' },
+        Sisa: { en: 'After recognizing Basilio again, Sisa dies in his arms on Christmas Eve.', fil: 'Matapos muling makilala si Basilio, namatay si Sisa sa kanyang mga bisig sa Bisperas ng Pasko.' },
+        Basilio: { en: 'Basilio survives his injuries and reunites with his mother, but Sisa dies in his arms. The novel leaves him alive and orphaned.', fil: 'Nakaligtas si Basilio sa kanyang mga sugat at muli niyang nakasama ang kanyang ina, ngunit namatay si Sisa sa kanyang mga bisig. Sa pagtatapos, buhay si Basilio ngunit ulila.' },
+        'Crispín': { en: 'Crispín is taken away by the head sacristan after being accused of theft. He is never seen again, and the novel does not directly show how he dies.', fil: 'Dinala si Crispín ng sakristan mayor matapos pagbintangang nagnakaw. Hindi na siya muling nakita; hindi tuwirang ipinakikita ng nobela kung paano siya namatay.' },
+        'Doña Victorina': { en: 'Doña Victorina continues to imitate an Andalusian and takes charge of the carriage horses, while forcing Don Tiburcio to remain still.', fil: 'Patuloy na nag-aastang taga-Andalucía si Doña Victorina at siya na ang nangangasiwa sa mga kabayo ng kanilang karwahe, habang pinipilit si Don Tiburcio na huwag kumilos.' },
+        'Don Tiburcio': { en: 'Don Tiburcio remains in hiding and rarely practices medicine. Doña Victorina insists that he stay still; the novel does not say what later happens to him.', fil: 'Nagtatago pa rin si Don Tiburcio at halos hindi na nagpapagamot. Ipinipilit ni Doña Victorina na huwag siyang kumilos; hindi sinasabi ng nobela kung ano ang sumunod na nangyari sa kanya.' },
+        Alférez: { en: 'The Alférez returns to Spain after being promoted to lieutenant commander, leaving his wife in San Diego.', fil: 'Bumalik sa Espanya ang Alférez matapos siyang itaas sa ranggong tenyente-komandante, at iniwan niya sa San Diego ang kanyang asawa.' },
+        'Doña Consolación': { en: 'The Alférez leaves her in San Diego. She turns more heavily to tobacco and drink and continues to be feared by young women, older women, and children.', fil: 'Iniwan siya ng Alférez sa San Diego. Pagkatapos, lalo siyang nagbisyo sa tabako at alak at patuloy na kinatatakutan ng mga dalaga, matatanda, at bata.' }
+      };
+
+      const introduction = {
+        summary: {
+          en: 'Ibarra returns from Europe to build a school and pursue peaceful reform. Friar and colonial abuses destroy his plans, frame him for rebellion, and force María Clara into a convent. Elías sacrifices himself so Ibarra can escape, leaving him awakened to the injustice of Spanish rule.',
+          fil: 'Nagbalik si Ibarra mula Europa upang magtayo ng paaralan at magsulong ng mapayapang reporma. Dahil sa pang-aabuso ng mga prayle at opisyal, nasira ang kanyang mga pangarap, napagbintangan siyang rebelde, at napilitang pumasok sa kumbento si María Clara. Nagsakripisyo si Elías upang makatakas si Ibarra, na namulat sa kawalang-katarungan ng pamamahalang Kastila.'
+        },
+        guide: {
+          en: 'Turn pages with the buttons, arrow keys, or a swipe. Tap a portrait to see its second image. Character fates and quotes appear on the facing page. Use the language switch above to read in English or Tagalog.',
+          fil: 'Magpalit ng pahina gamit ang mga button, arrow key, o pag-swipe. Pindutin ang larawan ng tauhan upang makita ang ikalawang larawan. Nasa katapat na pahina ang sinapit at sipi tungkol sa tauhan. Gamitin ang switch sa itaas upang magbasa sa Tagalog o English.'
+        }
+      };
 
       const characterQuotes = {
         'Crisóstomo Ibarra': { fil: 'Hindi ako makikipaglaban sa gobyerno, ngunit ipagtatanggol ko ang bayan.', en: 'I will not fight the government, but I will defend the people.', chapter: { fil: 'Kabanata 61: Ang Barilan sa Lawa', en: 'Chapter 61: The Chase on the Lake' } },
@@ -127,26 +158,31 @@
       };
       const infoFace = (character, index, spread) => {
         const quote = characterQuotes[character.name];
-        return `<div class="face back paper-back bg-forest" data-spread="${spread}"><div class="page-inner"><div><p class="font-title text-[10px] tracking-[0.25em] text-emerald-800/80 uppercase">${localizedText(`${interfaceText.en.character} ${String(index + 1).padStart(2, '0')}`, `${interfaceText.fil.character} ${String(index + 1).padStart(2, '0')}`)}</p><h3 class="font-title text-xl sm:text-2xl text-emerald-950 mt-1">${character.name}</h3><p class="font-title text-[10px] tracking-wide text-emerald-800/70 uppercase mt-1">${localizedText(character.role.en, character.role.fil)}</p><div class="h-0.5 w-12 bg-emerald-700/40 my-3 rounded"></div><p class="font-story character-bio text-base sm:text-lg leading-relaxed text-stone-700">${localizedText(character.bio.en, character.bio.fil)}</p><p class="font-story character-theme italic text-sm sm:text-base leading-relaxed text-emerald-900/75 mt-3">${localizedText(`${interfaceText.en.themes}: ${character.theme.en}`, `${interfaceText.fil.themes}: ${character.theme.fil}`)}</p><div class="character-quote mt-3"><p class="font-title text-[10px] tracking-wide text-emerald-800/80 uppercase">${localizedText(interfaceText.en.famousLine, interfaceText.fil.famousLine)}</p><blockquote class="font-story character-quote-line italic text-emerald-900 mt-1">“${localizedText(quote.en, quote.fil)}”</blockquote><p class="font-story character-quote-chapter text-emerald-900/70 mt-1">${localizedText(quote.chapter.en, quote.chapter.fil)}</p></div></div><div class="flex items-center justify-between border-t border-emerald-900/15 pt-3"><span class="page-num text-emerald-900">${String(index * 2 + 1).padStart(2, '0')}</span><span class="text-[11px] text-emerald-900/60 font-story italic">${localizedText(character.role.en, character.role.fil)}</span></div></div></div>`;
+        const slug = character.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return `<div class="face back paper-back bg-forest" data-spread="${spread}"><div class="page-inner" data-character-info="${slug}"><div><p class="font-title text-[10px] tracking-[0.25em] text-emerald-800/80 uppercase">${localizedText(`${interfaceText.en.character} ${String(index + 1).padStart(2, '0')}`, `${interfaceText.fil.character} ${String(index + 1).padStart(2, '0')}`)}</p><h3 class="font-title text-xl sm:text-2xl text-emerald-950 mt-1">${character.name}</h3><p class="font-title text-[10px] tracking-wide text-emerald-800/70 uppercase mt-1">${localizedText(character.role.en, character.role.fil)}</p><div class="h-0.5 w-12 bg-emerald-700/40 my-3 rounded"></div><p class="font-story character-bio text-base sm:text-lg leading-relaxed text-stone-700">${localizedText(character.bio.en, character.bio.fil)}</p><p class="font-story character-fate text-base sm:text-lg leading-relaxed text-stone-700" hidden>${localizedText(characterFates[character.name].en, characterFates[character.name].fil)}</p><p class="font-story character-theme italic text-sm sm:text-base leading-relaxed text-emerald-900/75 mt-3">${localizedText(`${interfaceText.en.themes}: ${character.theme.en}`, `${interfaceText.fil.themes}: ${character.theme.fil}`)}</p><div class="character-quote mt-3"><p class="font-title text-[10px] tracking-wide text-emerald-800/80 uppercase">${localizedText('A line for this ending', 'Sipi tungkol sa wakas')}</p><blockquote class="font-story character-quote-line italic text-emerald-900 mt-1">“${localizedText(quote.en, quote.fil)}”</blockquote><p class="font-story character-quote-chapter text-emerald-900/70 mt-1">${localizedText(quote.chapter.en, quote.chapter.fil)}</p></div></div><div class="flex items-center justify-between border-t border-emerald-900/15 pt-3"><span class="page-num text-emerald-900">${String(index * 2 + 1).padStart(2, '0')}</span><span class="text-[11px] text-emerald-900/60 font-story italic">${localizedText(character.role.en, character.role.fil)}</span></div></div></div>`;
       };
       const analysisFace = (spread) => `<div class="face back paper-back bg-forest" data-spread="${spread}"><div class="page-inner"><div><h3 class="analysis-title font-title text-xl sm:text-2xl text-emerald-950 mt-1">${localizedText(marxAnalysis.title.en, marxAnalysis.title.fil)}</h3><div class="h-0.5 w-12 bg-emerald-700/40 my-3 rounded"></div><p class="font-story analysis-copy text-sm sm:text-base leading-relaxed text-stone-700">${localizedText(marxAnalysis.body.en, marxAnalysis.body.fil)}</p></div><div class="flex items-center justify-between border-t border-emerald-900/15 pt-3"><span class="page-num text-emerald-900">${String(characters.length + 1).padStart(2, '0')}</span><span class="text-[11px] text-emerald-900/60 font-story italic">Noli Me Tangere</span></div></div></div>`;
+      const introSummaryFace = (spread) => `<div class="face back paper-back bg-forest" data-spread="${spread}"><div class="page-inner"><div><p class="font-title text-[10px] tracking-[0.25em] text-emerald-800/80 uppercase">${localizedText('A short story guide', 'Maikling gabay sa kuwento')}</p><h2 class="font-title text-xl sm:text-2xl text-emerald-950 mt-2">Noli Me Tangere</h2><div class="h-0.5 w-12 bg-emerald-700/40 my-3 rounded"></div><p class="font-story intro-summary text-sm sm:text-base leading-relaxed text-stone-700">${localizedText(introduction.summary.en, introduction.summary.fil)}</p></div><div class="flex items-center justify-between border-t border-emerald-900/15 pt-3"><span class="page-num text-emerald-900">01</span><span class="text-[11px] text-emerald-900/60 font-story italic">${localizedText('Story summary', 'Buod ng kuwento')}</span></div></div></div>`;
+      const introGuideFace = (spread) => `<div class="face front paper-front bg-forest" data-spread="${spread}"><div class="page-inner intro-guide-page flex flex-col"><p class="font-title text-[10px] tracking-[0.25em] text-emerald-800/80 uppercase">${localizedText('How to navigate', 'Paano magbasa')}</p><h2 class="font-title text-xl sm:text-2xl text-emerald-950 mt-2">${localizedText('Explore the book', 'Tuklasin ang aklat')}</h2><div class="h-0.5 w-12 bg-emerald-700/40 my-3 rounded"></div><p class="font-story intro-guide text-sm sm:text-base leading-relaxed text-stone-700">${localizedText(introduction.guide.en, introduction.guide.fil)}</p></div></div>`;
       const closingFace = (spread) => `<div class="face front paper-front bg-forest" data-spread="${spread}"><div class="page-inner flex flex-col items-center justify-center text-center"><h3 class="font-title text-xl sm:text-2xl text-emerald-950">Noli Me Tangere</h3><div class="h-0.5 w-12 bg-emerald-700/40 my-4 rounded"></div><p class="font-story italic text-lg text-emerald-900/75">${localizedText(interfaceText.en.closing, interfaceText.fil.closing)}</p></div></div>`;
       const portraitFace = (character, index, spread) => `<div class="face front paper-front bg-forest" data-spread="${spread}"><div class="page-inner justify-end"><div class="popup-ground-shadow"></div><div class="popup-anchor"><div class="popup-character"><div class="popup-bob">${portrait(character, index)}</div></div></div><div class="flex items-center justify-between border-t border-emerald-900/15 pt-3"><span class="text-[11px] text-emerald-900/60 font-story italic">${character.name}</span><span class="page-num text-emerald-900">${String(index * 2 + 2).padStart(2, '0')}</span></div></div></div>`;
 
-      // Build the cover and character sheets once; the closing sheet holds the analysis and back cover.
-      for (let sheetIndex = 0; sheetIndex <= characters.length; sheetIndex++) {
+      // Cover and introduction form the opening spread; character sheets and the closing sheet follow.
+      for (let sheetIndex = 0; sheetIndex <= characters.length + 1; sheetIndex++) {
         const sheet = document.createElement('div');
         sheet.className = 'sheet';
         sheet.dataset.index = String(sheetIndex);
-        sheet.style.zIndex = String(characters.length + 1 - sheetIndex);
+        sheet.style.zIndex = String(characters.length + 2 - sheetIndex);
         if (sheetIndex === 0) {
-          sheet.innerHTML = `<div class="face front cover-front" data-spread="0" role="img" aria-label="Noli Me Tangere front cover"></div>${infoFace(characters[0], 0, 1)}`;
-        } else if (sheetIndex <= characters.length) {
-          const characterIndex = sheetIndex - 1;
-          const front = portraitFace(characters[characterIndex], characterIndex, characterIndex + 1);
+          sheet.innerHTML = `<div class="face front cover-front" data-spread="0" role="img" aria-label="Noli Me Tangere front cover"></div>${introSummaryFace(1)}`;
+        } else if (sheetIndex === 1) {
+          sheet.innerHTML = `${introGuideFace(1)}${infoFace(characters[0], 0, 2)}`;
+        } else {
+          const characterIndex = sheetIndex - 2;
+          const front = portraitFace(characters[characterIndex], characterIndex, characterIndex + 2);
           const back = characterIndex + 1 < characters.length
-            ? infoFace(characters[characterIndex + 1], characterIndex + 1, characterIndex + 2)
-            : analysisFace(characters.length + 1);
+            ? infoFace(characters[characterIndex + 1], characterIndex + 1, characterIndex + 3)
+            : analysisFace(characters.length + 2);
           sheet.innerHTML = front + back;
         }
         bookElement.appendChild(sheet);
@@ -154,9 +190,9 @@
 
       const closingSheet = document.createElement('div');
       closingSheet.className = 'sheet';
-      closingSheet.dataset.index = String(characters.length + 1);
+      closingSheet.dataset.index = String(characters.length + 2);
       closingSheet.style.zIndex = '0';
-      closingSheet.innerHTML = `${closingFace(characters.length + 1)}<div class="face back cover-back" data-spread="${characters.length + 2}"></div>`;
+      closingSheet.innerHTML = `${closingFace(characters.length + 2)}<div class="face back cover-back" data-spread="${characters.length + 3}"></div>`;
       bookElement.appendChild(closingSheet);
 
       // Cache the rendered elements used by navigation, accessibility, and loading updates.
@@ -165,13 +201,18 @@
       const portraitCards = Array.from(bookElement.querySelectorAll('.portrait-card'));
       const portraitImages = Array.from(bookElement.querySelectorAll('.portrait-image'));
       const localizedElements = Array.from(document.querySelectorAll('[data-en][data-fil]'));
-      const totalSheets = sheets.length; // Cover sheet, 14 character sheets, and one closing sheet.
+      const totalSheets = sheets.length; // Cover, introduction, 14 character sheets, and closing sheet.
 
       portraitCards.forEach((card) => {
         card.addEventListener('click', (event) => {
           event.stopPropagation();
           const isFlipped = card.classList.toggle('is-turned');
           card.setAttribute('aria-pressed', String(isFlipped));
+          const characterInfo = document.querySelector(`[data-character-info="${card.dataset.characterCard}"]`);
+          if (characterInfo) {
+            characterInfo.querySelector('.character-bio').hidden = isFlipped;
+            characterInfo.querySelector('.character-fate').hidden = !isFlipped;
+          }
           syncNightBackground();
           syncPortraitImages(card);
           const characterName = characters.find((character) => card.dataset.characterCard === character.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')).name;
@@ -196,13 +237,13 @@
 
       const getSpreadTitles = (language) => [
         interfaceText[language].cover,
+        interfaceText[language].introduction,
         ...characters.map((character, index) => `${String(index + 1).padStart(2, '0')} - ${character.name}`),
         interfaceText[language].analysis,
         interfaceText[language].backCover
       ];
       let spreadTitles = getSpreadTitles(activeLanguage);
 
-      // Decode the night scene before showing it, so the first flip does not reveal an empty layer.
       let currentSpread = 0;
       const nightBackgroundImage = new Image();
       const markNightBackgroundReady = () => document.body.classList.add('night-background-ready');
