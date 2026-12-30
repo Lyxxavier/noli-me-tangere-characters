@@ -138,7 +138,8 @@
       const portraitColors = ['#365b4e', '#9a694c', '#3d6474', '#6f493d', '#4d5d45', '#80643c', '#465a65'];
       const animatedPortraitSlugs = new Set([
         'crisostomo-ibarra', 'maria-clara', 'elias', 'padre-damaso',
-        'padre-salvi', 'kapitan-tiago', 'pilosopo-tasyo'
+        'padre-salvi', 'kapitan-tiago', 'pilosopo-tasyo'. 'sisa', 'basilio', 'crispin', 'dona-victorina',
+        'don-tiburcio', 'alferez', 'dona-consolacion'
       ]);
       const portrait = (character, index) => {
         const color = portraitColors[index % portraitColors.length];
