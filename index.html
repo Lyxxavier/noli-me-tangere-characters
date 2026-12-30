@@ -663,23 +663,35 @@
       }
 
       /* Keep the book cover and active page dead-center on mobile with no edge clipping */
-      .book-wrapper,
-      .book-wrapper.is-open{
+      .book-wrapper {
         transform: translateX(0);
       }
-      
+
+      .book-wrapper.is-open {
+        transform: scale(0.73) translateX(calc(var(--book-width) / 2)) !important;
+      }
+
       .book-wrapper.is-closed-back {
         transform: translateX(var(--book-width));
       }
 
-      /* Keep the lectern ledge neatly sized to the single visible mobile page */
-      .lectern-ledge,
-      .book-wrapper.is-open .lectern-ledge,
-      .book-wrapper.is-closed-back .lectern-ledge {
+      /* Lectern ledge matches front cover, full open spread, and back cover */
+      .lectern-ledge {
         left: -14px;
         right: -14px;
         bottom: -20px;
         height: 16px;
+      }
+
+      .book-wrapper.is-open .lectern-ledge {
+        left: calc(-1 * var(--book-width) - 12px);
+        right: -12px;
+        transform: none;
+        }
+
+      .book-wrapper.is-closed-back .lectern-ledge {
+        left: calc(-1 * var(--book-width) - 14px);
+        right: calc(var(--book-width) - 14px);
       }
 
       /* Center floating characters squarely over the visible single page on mobile */
@@ -767,17 +779,24 @@
 
       .scene { padding: 0.75rem 0.5rem 1rem; }
       .book-shadow { inset: 12px -10px -22px -10px; }
-      .lectern-ledge,
-      .book-wrapper.is-open .lectern-ledge {
+      .lectern-ledge {
        left: -12px;
        right: -12px;
+      }
+
+      .book-wrapper.is-open .lectern-ledge {
+        left: calc(-1 * var(--book-width) - 12px);
+        right: -12px;
+        transform: none;
       }
 
       .book-wrapper.is-closed-back .lectern-ledge {
       left: calc(-1 * var(--book-width) - 12px);
       right: calc(var(--book-width) - 12px);
       }
-      .book-wrapper.is-open { transform: translateX(calc(var(--book-width) / 2)); }
+      .book-wrapper.is-open {
+        transform: scale(0.73) translateX(calc(var(--book-width) / 2)) !important;
+      }
       .book-wrapper.is-closed-back { transform: translateX(var(--book-width)); }
 
       .face.paper-front .popup-character {
@@ -997,3 +1016,4 @@
   <script src="js/book.js"></script>
 </body>
 </html>
+}
