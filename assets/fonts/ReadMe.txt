@@ -1,32 +1,22 @@
-Tioem_Handwritten is a TrueType Font By Tom Ledin of Tom Ledin.com
+Your font download is ready.
+
+Before installing it, extract the ZIP archive and read any included licence or readme file. A free download does not always include permission for commercial work, websites, apps, logos or redistribution.
 
 
-Visit my site:  TomLedin.com
+How to install the font
 
+Windows 11 and Windows 10:
 
-Terms & Conditions of Use:
+- Select the extracted TTF or OTF files, right-click and choose “Install”. Choose “Install for all users” if every account on the computer should have access; administrator permission may be required.
 
-1.) Tioem_Handwritten is completely free for personal use* and may not be used commercially**. 
+- You can also open Settings > Personalization > Fonts and drag the files into the font installation area.
 
-2.) The distribution of this font for financial gain or profit is not permitted under any circumstances 
-and is strictly prohibited. 
+macOS:
 
-3.) Do not add this font to a font CD or compilation or archive that is to be sold for a profit. 
-     If you want to do that, please contact me.  I'm a reasonable person.
+- Double-click the extracted font file, review the preview in Font Book and choose “Install”. Font Book validates and adds the font to your library.
 
-4.) *Personal use; however, does not mean "public domain." Tioem_Handwritten may not be 
-altered or used to make new/derivative fonts. 
+Linux:
 
-**If you are interested in using Tioem_Handwritten within business or commercial endeavors or 
-otherwise outside the realm of "personal use," Contact me, Tom Ledin, tom@tomledin.com
-for information on obtaining a liscence to use  Tioem_Handwritten commercially..
+- Copy the font files to ~/.local/share/fonts for your account, or /usr/share/fonts for all users, then run fc-cache -f -v if your desktop does not refresh the font list automatically.
 
-Visit my site for my hundreds of Free Photoshop Brushes, and other stupud stuff.
-
-
-Thanks,
-
-tom
-
-
-
+If the font is missing from an application that was already open, restart that application. For more help, visit the Fonts2u FAQ.

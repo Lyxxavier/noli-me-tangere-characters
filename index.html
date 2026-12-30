@@ -32,7 +32,14 @@
       font-display: swap;
     }
 
-  
+    @font-face {
+      font-family:'Flamboyant-Handwritting';
+      src: url('assets/fonts/Flamboyant-Handwriting.woff2') format('woff2'),
+       url('assets/fonts/Flamboyant-Handwriting.ttf') format('truetype');
+       font-weight: normal;
+       font-style: normal;
+       font-display: swap;
+    }
     /* ==========================================================================
        Base & Ambient Desk Environment
        ========================================================================== */
@@ -59,7 +66,7 @@
       margin: 0;
       min-height: 100vh;
       overflow: hidden;
-      font-family: 'TioemHandwritten', 'Inter', sans-serif;
+      font-family: 'Flamboyant-Handwritting', 'Inter', sans-serif;
       color: #f4ead5;
       background:
         linear-gradient(rgba(21, 13, 9, 0.38), rgba(21, 13, 9, 0.50)),
@@ -181,7 +188,7 @@
     }
 
     .font-title { font-family: 'DailyHandwritten', 'Cinzel', serif; }
-    .font-story { font-family: 'TioemHandwritten', 'Cormorant Garamond', serif; }
+    .font-story { font-family: 'Flamboyant-Handwritting', 'Cormorant Garamond', serif; }
 
     /* ==========================================================================
        BLOCK 2: 3D Stage, Lectern Stand & Book Container
@@ -966,10 +973,11 @@
       <p id="headerHintMobile" class="text-[11px] text-amber-100/55 tracking-wide sm:hidden">Swipe or tap the buttons to turn pages</p>
     </div>
     <div class="flex flex-col items-end gap-2">
-      <div id="languageToggle" role="group" aria-label="Choose language" class="flex items-center rounded-full border border-amber-300/25 bg-black/35 p-0.5 backdrop-blur-sm">
-        <button id="languageFilipino" type="button" aria-pressed="false" class="rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide text-amber-100/70 transition">TAGALOG</button>
-        <button id="languageEnglish" type="button" aria-pressed="true" class="rounded-full bg-amber-300/20 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-amber-100 transition">ENGLISH</button>
-      </div>
+  <div id="languageToggle" class="flex items-center gap-1 rounded-full border border-amber-200/20 bg-black/30 p-1" role="group" aria-label="Choose language">
+  <button id="languageFilipino" type="button" class="font-title rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide text-amber-100/70 transition" aria-pressed="false">Filipino</button>
+  <span class="text-amber-100/30 text-[10px]" aria-hidden="true">|</span>
+  <button id="languageEnglish" type="button" class="font-title rounded-full bg-amber-300/20 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-amber-100 transition" aria-pressed="true">English</button>
+  </div>
       <div id="spreadBadge" role="status" aria-live="polite" aria-atomic="true" class="px-3 py-1.5 rounded-full bg-black/35 border border-amber-300/25 text-xs font-medium tracking-wider text-amber-200/90 backdrop-blur-sm">
         Cover
       </div>
