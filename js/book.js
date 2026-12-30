@@ -194,7 +194,7 @@ const introGuideFace = (spread) => `<div class="face front paper-front bg-forest
       closingSheet.className = 'sheet';
       closingSheet.dataset.index = String(characters.length + 2);
       closingSheet.style.zIndex = '0';
-      closingSheet.innerHTML = `${closingFace(characters.length + 2)}<div class="face back cover-back" data-spread="${characters.length + 3}"></div>`;
+      closingSheet.innerHTML = `${closingFace(characters.length + 2)}<div class="face back cover-back" data-spread="${characters.length + 3}"><div class="text-center text-amber-100/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] space-y-2"><p class="font-title text-sm sm:text-base tracking-wide font-semibold">Final Project sa PI 100 ni Icah Maria Solomon</p><p class="font-story text-sm sm:text-base text-amber-200/90">Instructor :Jester De Leon</p></div></div>`;
       bookElement.appendChild(closingSheet);
 
       // Cache the rendered elements used by navigation, accessibility, and loading updates.
