@@ -339,8 +339,9 @@
       background-color: #ad8953;
       background-image: url("assets/textures/Noli_Me_Tangere_FrontCover.png");
       background-position: center;
-      background-size: contain;
+      background-size: auto 100%;
       background-repeat: no-repeat;
+      overflow: hidden;
       border: 2px solid #593b31;
       box-shadow: inset 6px 0 18px rgba(0,0,0,0.65), inset -2px 0 6px rgba(255,255,255,0.06), inset 1px 1px 2px rgba(255,240,200,0.10);
       display: flex;
@@ -355,7 +356,7 @@
       background-color: #ad8953;
       background-image: url("assets/textures/Noli_Me_Tangere_BackCover.png");
       background-position: center;
-      background-size: contain;
+      background-size: cover;
       background-repeat: no-repeat;
       border: 2px solid #4e332a;
       box-shadow: inset -6px 0 18px rgba(0,0,0,0.65);
@@ -539,7 +540,7 @@
 
     .cover-front,
     .cover-back {
-      background-size: contain;
+      background-size: auto 100%;
       background-position: center;
       background-repeat: no-repeat;
     }
@@ -654,10 +655,10 @@
        - Keeps the book cover and every page 100% visible inside mobile viewports.
        - Adjusts the gentler lectern tilt, ledge width, and pop-up centering for phones.
        ========================================================================== */
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
       :root {
-        --book-width: min(82vw, 330px);
-        --book-height: min(56vh, 430px);
+        --book-width: min(82vw, 340px);
+        --book-height: min(56vh, 450px);
         --tilt-x: 9deg;
       }
 
