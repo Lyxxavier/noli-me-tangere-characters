@@ -15,7 +15,7 @@
       /* ----------------------------------------------------------------------
          BLOCK 1: DOM References & State
          ---------------------------------------------------------------------- */
-      let activeLanguage = 'en';
+      let activeLanguage = 'fil';
       const interfaceText = {
         en: {
           chooseLanguage: 'Choose language',
@@ -206,7 +206,7 @@
       const localizedElements = Array.from(document.querySelectorAll('[data-en][data-fil]'));
       const totalSheets = sheets.length; // Cover, introduction, 14 character sheets, and closing sheet.
 
-      portraitCards.forEach((card) => {
+    portraitCards.forEach((card) => {
         card.addEventListener('click', (event) => {
           event.stopPropagation();
           const isFlipped = card.classList.toggle('is-turned');
@@ -225,6 +225,25 @@
           card.querySelector('.portrait-face-back').setAttribute('aria-hidden', String(!isFlipped));
         });
       });
+ function syncPortraitImages(activePortraitCard = document.querySelector('.face.paper-front.is-active .portrait-card')) {
+        const visibleState = activePortraitCard?.classList.contains('is-turned') ? 'second' : 'first';
+        portraitImages.forEach((image) => {
+          const shouldLoad = image.closest('.portrait-card') === activePortraitCard
+            && image.dataset.portraitState === visibleState;
+          if (shouldLoad) {
+            image.style.display = '';
+            if (image.nextElementSibling) image.nextElementSibling.style.display = 'none';
+            if (image.getAttribute('src') !== image.dataset.src) {
+              image.loading = 'eager';
+              image.setAttribute('src', image.dataset.src);
+            }
+          } else {
+            image.removeAttribute('src');
+            image.style.display = '';
+            if (image.nextElementSibling) image.nextElementSibling.style.display = 'none';
+          }
+        });
+      }
       const scene = document.getElementById('scene');
       const bookWrapper = document.getElementById('bookWrapper');
       const prevBtn = document.getElementById('prevBtn');
@@ -258,30 +277,54 @@
         nightBackgroundImage.src = 'assets/textures/background-night.png';
       }
 
+      /* ----------------------------------------------------------------------
+         BLOCK 8: Music Player (automatic, no UI buttons)
+         ---------------------------------------------------------------------- */
+      const TRACKS = {
+        day: new Audio('assets/audios/audio.mp3'),
+        night: new Audio('assets/audios/audio-night.mp3'),
+      };
+
+      Object.values(TRACKS).forEach((audio) => {
+        audio.loop = true;
+        audio.preload = 'auto';
+        audio.volume = 0.28;
+      });
+
+      let currentTrack = 'day';
+      let isMusicPlaying = false;
+
+      const playTrack = async (track) => {
+        try {
+          await TRACKS[track].play();
+          isMusicPlaying = true;
+        } catch {
+          isMusicPlaying = false;
+        }
+      };
+
+      const switchTrack = (track) => {
+        if (!TRACKS[track] || currentTrack === track) return;
+        TRACKS[currentTrack].pause();
+        currentTrack = track;
+        TRACKS[currentTrack].currentTime = 0;
+        playTrack(currentTrack);
+      };
+
+      const unlockAudio = () => {
+        if (!isMusicPlaying) playTrack(currentTrack);
+        window.removeEventListener('pointerdown', unlockAudio);
+      };
+      window.addEventListener('pointerdown', unlockAudio, { once: true });
+
       function syncNightBackground() {
         const activePortraitCard = document.querySelector('.face.paper-front.is-active .portrait-card');
         const isFlipped = Boolean(activePortraitCard && activePortraitCard.classList.contains('is-turned'));
         document.body.classList.toggle('is-night', isFlipped);
-      }
-
-      function syncPortraitImages(activePortraitCard = document.querySelector('.face.paper-front.is-active .portrait-card')) {
-        const visibleState = activePortraitCard?.classList.contains('is-turned') ? 'second' : 'first';
-        portraitImages.forEach((image) => {
-          const shouldLoad = image.closest('.portrait-card') === activePortraitCard
-            && image.dataset.portraitState === visibleState;
-          if (shouldLoad) {
-            image.style.display = '';
-            if (image.nextElementSibling) image.nextElementSibling.style.display = 'none';
-            if (image.getAttribute('src') !== image.dataset.src) {
-              image.loading = 'eager';
-              image.setAttribute('src', image.dataset.src);
-            }
-          } else {
-            image.removeAttribute('src');
-            image.style.display = '';
-            if (image.nextElementSibling) image.nextElementSibling.style.display = 'none';
-          }
-        });
+        const nextTrack = isFlipped ? 'night' : 'day';
+        if (currentTrack !== nextTrack) {
+          switchTrack(nextTrack);
+        }
       }
 
       /* ----------------------------------------------------------------------
@@ -407,7 +450,7 @@
 
       languageFilipino.addEventListener('click', () => setLanguage('fil'));
       languageEnglish.addEventListener('click', () => setLanguage('en'));
-      setLanguage('en');
+      setLanguage('fil');
 
       /* ----------------------------------------------------------------------
          BLOCK 5: Navigation (Click, Buttons, Keyboard)
@@ -504,12 +547,11 @@
          BLOCK 7: Desktop Mouse-Move Parallax Tilt
          Subtly tilts the book around its lectern angle (~12deg) and shifts shadows.
          ---------------------------------------------------------------------- */
-      document.addEventListener('mousemove', (e) => {
-        // Skip mouse parallax on narrow touch/mobile screens
+   document.addEventListener('mousemove', (e) => {
         if (window.innerWidth <= 860 || window.matchMedia('(hover: none)').matches) return;
 
-        const nx = (e.clientX / window.innerWidth) - 0.5;  // -0.5 to 0.5
-        const ny = (e.clientY / window.innerHeight) - 0.5; // -0.5 to 0.5
+        const nx = (e.clientX / window.innerWidth) - 0.5;
+        const ny = (e.clientY / window.innerHeight) - 0.5;
 
         const tiltY = (nx * 14).toFixed(2);
         const tiltX = (12 - ny * 4).toFixed(2);
@@ -522,8 +564,5 @@
         document.documentElement.style.setProperty('--shadow-y', `${shadowY}px`);
       });
 
-      // Initialize on load so Cover compass floats up smoothly
-      window.addEventListener('load', () => {
-        setTimeout(updateBook, 120);
-      });
+      updateBook();
     })();
